@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>圣诞 · 车机版</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #05070f; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+         -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #ui { position: fixed; left: 0; right: 0; bottom: clamp(14px, 3vh, 34px);
+        display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+        pointer-events: none; z-index: 10; padding: 0 12px; }
+  .btn { pointer-events: auto; appearance: none; border: 1px solid rgba(255,255,255,.18);
+         background: rgba(10,16,32,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+         color: #eef2fa; font-size: clamp(13px, 1.9vh, 18px); letter-spacing: .08em;
+         padding: clamp(8px, 1.4vh, 14px) clamp(16px, 3vw, 30px); border-radius: 999px;
+         cursor: pointer; transition: background .2s, transform .12s, border-color .2s; }
+  .btn:hover { background: rgba(30,44,80,.6); }
+  .btn:active { transform: scale(.96); }
+  .btn.active { background: rgba(232,192,122,.92); color: #141a2b; border-color: transparent; font-weight: 600; }
+  #fade { position: fixed; inset: 0; background: #05070f; opacity: 0; pointer-events: none;
+          transition: opacity .28s ease; z-index: 20; }
+  #nogl { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+          color: #cdd6e6; font-size: 16px; text-align: center; padding: 24px; line-height: 1.9; z-index: 30; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ui">
+  <button class="btn active" data-scene="tree">圣诞树</button>
+  <button class="btn" data-scene="fireworks">跨年烟花</button>
+  <button class="btn" data-scene="cake">生日蛋糕</button>
+  <button class="btn" id="full">全屏</button>
+</div>
+<div id="fade"></div>
+<div id="nogl">当前环境不支持 WebGL2，无法显示 3D 场景。<br>请更新车机系统，或使用支持 WebGL2 的浏览器打开。</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
